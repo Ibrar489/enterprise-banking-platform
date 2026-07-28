@@ -1,0 +1,52 @@
+package com.logicminers.banking.events.account;
+
+import com.logicminers.banking.events.common.BaseEvent;
+import com.logicminers.banking.events.enums.Currency;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.experimental.SuperBuilder;
+
+import java.math.BigDecimal;
+
+/**
+ * ==========================================================
+ * Money Deposited Integration Event
+ * ==========================================================
+ *
+ * Published whenever money is deposited into an account.
+ */
+@Data
+@SuperBuilder
+@NoArgsConstructor
+@AllArgsConstructor
+@EqualsAndHashCode(callSuper = true)
+public class MoneyDepositedEvent extends BaseEvent {
+
+    /**
+     * Customer Identifier
+     */
+    private String customerId;
+
+    /**
+     * Account Number
+     */
+    private String accountNumber;
+
+    /**
+     * Deposited Amount
+     */
+    private BigDecimal amount;
+
+    /**
+     * Balance After Deposit
+     */
+    private BigDecimal currentBalance;
+
+    /**
+     * Currency
+     */
+    private Currency currency;
+
+}
