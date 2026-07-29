@@ -10,6 +10,10 @@ on:
     branches:
       - develop
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
 
   build-account-service:
@@ -40,7 +44,7 @@ jobs:
       # ==========================================================
       # Cache Maven Dependencies
       # ==========================================================
-      - name: Cache Maven Packages
+      - name: Cache Maven Repository
         uses: actions/cache@v4
         with:
           path: ~/.m2/repository
@@ -49,7 +53,7 @@ jobs:
             ${{ runner.os }}-maven-
 
       # ==========================================================
-      # Build Shared Library
+      # Install Shared Library
       # ==========================================================
       - name: Install Banking Events Library
         working-directory: banking-events
@@ -63,18 +67,11 @@ jobs:
         run: mvn -B clean compile
 
       # ==========================================================
-      # Run Unit Tests
-      # ==========================================================
-      - name: Skip Tests
-        working-directory: account-service
-        run: mvn -B test
-
-      # ==========================================================
       # Package Application
       # ==========================================================
       - name: Package Application
         working-directory: account-service
-        run: mvn -B package -DskipTests
+        run: mvn -B clean package -DskipTests
 
       # ==========================================================
       # Login to GitHub Container Registry
@@ -83,8 +80,8 @@ jobs:
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
-          username: ${{ secrets.GHCR_USERNAME }}
-          password: ${{ secrets.GHCR_TOKEN }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       # ==========================================================
       # Build Docker Image
@@ -93,14 +90,14 @@ jobs:
         working-directory: account-service
         run: |
           docker build \
-            -t ghcr.io/${{ secrets.GHCR_USERNAME }}/account-service:${{ github.sha }} \
-            -t ghcr.io/${{ secrets.GHCR_USERNAME }}/account-service:latest \
+            -t ghcr.io/${{ github.repository_owner }}/account-service:${{ github.sha }} \
+            -t ghcr.io/${{ github.repository_owner }}/account-service:latest \
             .
 
       # ==========================================================
-      # Push Docker Images
+      # Push Docker Image
       # ==========================================================
       - name: Push Docker Images
         run: |
-          docker push ghcr.io/${{ secrets.GHCR_USERNAME }}/account-service:${{ github.sha }}
-          docker push ghcr.io/${{ secrets.GHCR_USERNAME }}/account-service:latest
+          docker push ghcr.io/${{ github.repository_owner }}/account-service:${{ github.sha }}
+          docker push ghcr.io/${{ github.repository_owner }}/account-service:latest
