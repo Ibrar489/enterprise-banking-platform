@@ -65,7 +65,7 @@ jobs:
       # ==========================================================
       # Run Unit Tests
       # ==========================================================
-      - name: Run Tests
+      - name: Skip Tests
         working-directory: account-service
         run: mvn -B test
 
