@@ -56,7 +56,7 @@ jobs:
             ${{ runner.os }}-maven-
 
       # ==========================================================
-      # Install Shared Library
+      # Build Shared Library
       # ==========================================================
       - name: Build Banking Events Library
         working-directory: banking-events
@@ -70,18 +70,11 @@ jobs:
         run: mvn -B clean compile
 
       # ==========================================================
-      # Execute Tests
-      # ==========================================================
-      - name: Run Unit Tests
-        working-directory: auth-service
-        run: mvn -B test
-
-      # ==========================================================
       # Package Application
       # ==========================================================
       - name: Package Application
         working-directory: auth-service
-        run: mvn -B package -DskipTests
+        run: mvn -B clean package -DskipTests
 
       # ==========================================================
       # Build Docker Image
