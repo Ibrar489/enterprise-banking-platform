@@ -108,15 +108,13 @@ jobs:
 
       - name: Build Docker Image
 
-        working-directory: ledger-service
-
         run: |
 
           docker build \
+            -f ledger-service/Dockerfile \
             -t ghcr.io/${{ env.OWNER_LC }}/ledger-service:${{ github.sha }} \
             -t ghcr.io/${{ env.OWNER_LC }}/ledger-service:latest \
             .
-
 
 
       - name: Push Docker Image
