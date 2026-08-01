@@ -59,9 +59,7 @@ jobs:
         run: mvn -B clean install
 
 
-      - name: Run Tests
-        working-directory: notification-service
-        run: mvn -B test
+
 
 
       - name: Package Notification Service
