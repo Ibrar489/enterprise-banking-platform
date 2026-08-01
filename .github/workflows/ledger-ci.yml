@@ -45,7 +45,7 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          password: ${{ secrets.enterprise-banking-ghcr-v3 }}
+          password: ${{ secrets.ENTERPRISE_BANKING_GHCR_V3 }}
 
       - name: Build Docker Image
         working-directory: ledger-service
